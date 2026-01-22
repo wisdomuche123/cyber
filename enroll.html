@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enroll - CyberAcademy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0a0e27;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '> ';
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: ' <';
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a:hover::after {
+            opacity: 1;
+        }
+
+        .hero {
+            margin-top: 60px;
+            min-height: 50vh;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+            color: #00ff88;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 20px;
+            border-bottom: 2px solid #00ff88;
+        }
+
+        #canvas-hero {
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: glitch 0.8s ease-out;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            animation: fadeIn 1s ease-out 0.3s both;
+            color: #00ff88;
+        }
+
+        @keyframes glitch {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content-section {
+            padding: 80px 20px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .enrollment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .enrollment-card {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .enrollment-card:nth-child(1) { animation-delay: 0.1s; }
+        .enrollment-card:nth-child(2) { animation-delay: 0.2s; }
+        .enrollment-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .enrollment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+            border-color: #00ffff;
+        }
+
+        .enrollment-card h3 {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .enrollment-card p {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #00ff88;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .features-list {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 3px solid #00ff88;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 3px;
+        }
+
+        .feature-item {
+            color: #00ff88;
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .feature-item::before {
+            content: '✓ ';
+            margin-right: 8px;
+            color: #00ffff;
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+        }
+
+        .enroll-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+            padding: 60px 20px;
+            margin-top: 40px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+        }
+
+        .enrollment-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ff88;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(16, 52, 96, 0.6);
+            border: 2px solid #00ff88;
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            border-color: #00ffff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+        }
+
+        footer {
+            background: #0a0e27;
+            color: #00ff88;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #00ff88;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #00ffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 12px;
+            }
+
+            .enrollment-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">[CYBERACADEMY]</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="enroll.html">Enroll</a></li>
+                <li><a href="learning.html">Learning</a></li>
+                <li><a href="index.html#resources">Resources</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <canvas id="canvas-hero"></canvas>
+        <div class="hero-content">
+            <h1>ENROLLMENT</h1>
+            <p>>>> Choose your learning path <<<</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>[COURSE ENROLLMENT]</h2>
+                <p>Select a course package and enroll today</p>
+            </div>
+            <div class="enrollment-grid">
+                <div class="enrollment-card">
+                    <h3>🚀 STARTER</h3>
+                    <p>Perfect for beginners starting their cybersecurity journey.</p>
+                    <div class="price">$29<span style="font-size: 0.6rem; color: #999;">/month</span></div>
+                    <div class="features-list">
+                        <div class="feature-item">Networking Fundamentals</div>
+                        <div class="feature-item">Linux Security Basics</div>
+                        <div class="feature-item">Access to practice labs</div>
+                        <div class="feature-item">Community support</div>
+                    </div>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="enrollment-card">
+                    <h3>⚡ PROFESSIONAL</h3>
+                    <p>For intermediate learners ready for advanced topics.</p>
+                    <div class="price">$79<span style="font-size: 0.6rem; color: #999;">/month</span></div>
+                    <div class="features-list">
+                        <div class="feature-item">All Starter courses</div>
+                        <div class="feature-item">Penetration Testing</div>
+                        <div class="feature-item">Web Application Security</div>
+                        <div class="feature-item">Live instructor sessions</div>
+                        <div class="feature-item">Priority support</div>
+                    </div>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="enrollment-card">
+                    <h3>🔥 ELITE</h3>
+                    <p>Complete mastery with advanced certifications included.</p>
+                    <div class="price">$199<span style="font-size: 0.6rem; color: #999;">/month</span></div>
+                    <div class="features-list">
+                        <div class="feature-item">All Professional courses</div>
+                        <div class="feature-item">Malware Analysis</div>
+                        <div class="feature-item">Cryptography & Encryption</div>
+                        <div class="feature-item">One-on-one mentoring</div>
+                        <div class="feature-item">Certification prep</div>
+                        <div class="feature-item">24/7 VIP support</div>
+                    </div>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>[ENROLLMENT FORM]</h2>
+                <p>Complete your enrollment</p>
+            </div>
+            <form class="enrollment-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience Level</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">Select your experience level</option>
+                        <option value="beginner">Beginner - New to cybersecurity</option>
+                        <option value="intermediate">Intermediate - Some IT background</option>
+                        <option value="advanced">Advanced - Security professional</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Select Course Package</label>
+                    <select id="course" name="course" required>
+                        <option value="">Choose a package</option>
+                        <option value="starter">Starter - $29/month</option>
+                        <option value="professional">Professional - $79/month</option>
+                        <option value="elite">Elite - $199/month</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Tell us about your goals</label>
+                    <textarea id="message" name="message" placeholder="What are your cybersecurity learning goals?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Complete Enrollment</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CyberAcademy | Your Cybersecurity Learning Platform</p>
+        <p style="margin-top: 15px; color: #888;">Begin your journey to becoming a cybersecurity professional</p>
+    </footer>
+
+    <script>
+        function setupCanvasAnimation() {
+            const canvas = document.getElementById('canvas-hero');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight * 0.5;
+
+            let particles = [];
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 1.5 + 0.3;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(0, 255, 136, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+
+                    particles.forEach(other => {
+                        const dx = particle.x - other.x;
+                        const dy = particle.y - other.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 100) {
+                            ctx.strokeStyle = `rgba(0, 255, 136, ${0.2 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particle.x, particle.y);
+                            ctx.lineTo(other.x, other.y);
+                            ctx.stroke();
+                        }
+                    });
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight * 0.5;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', setupCanvasAnimation);
+
+        // Form submission handler
+        document.querySelector('.enrollment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✓ ENROLLMENT SUBMITTED\n\nWelcome to CyberAcademy!\nYour enrollment has been received.\nCheck your email for next steps.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

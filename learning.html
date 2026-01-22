@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lab - CyberAcademy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0a0e27;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '> ';
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: ' <';
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a:hover::after {
+            opacity: 1;
+        }
+
+        .hero {
+            margin-top: 60px;
+            min-height: 50vh;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+            color: #00ff88;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 20px;
+            border-bottom: 2px solid #00ff88;
+        }
+
+        #canvas-hero {
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: glitch 0.8s ease-out;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            animation: fadeIn 1s ease-out 0.3s both;
+            color: #00ff88;
+        }
+
+        @keyframes glitch {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content-section {
+            padding: 80px 20px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .learning-module {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .learning-module:nth-child(1) { animation-delay: 0.1s; }
+        .learning-module:nth-child(2) { animation-delay: 0.2s; }
+        .learning-module:nth-child(3) { animation-delay: 0.3s; }
+        .learning-module:nth-child(4) { animation-delay: 0.4s; }
+        .learning-module:nth-child(5) { animation-delay: 0.5s; }
+        .learning-module:nth-child(6) { animation-delay: 0.6s; }
+
+        .learning-module:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+            border-color: #00ffff;
+        }
+
+        .module-header {
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .module-header h3 {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .module-content {
+            padding: 25px;
+        }
+
+        .module-content p {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .lesson-list {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 3px solid #00ff88;
+            padding: 15px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-item {
+            color: #00ff88;
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .lesson-item::before {
+            content: '► ';
+            margin-right: 8px;
+            color: #00ffff;
+        }
+
+        .duration {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        .progress-tracker {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+            padding: 60px 20px;
+            margin-top: 40px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .progress-card {
+            background: rgba(16, 52, 96, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .progress-card:hover {
+            background: rgba(16, 52, 96, 0.9);
+            border-color: #00ff88;
+        }
+
+        .progress-card h4 {
+            color: #00ffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .progress-value {
+            font-size: 2rem;
+            color: #00ff88;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .progress-label {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .resources-box {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+            padding: 40px 30px;
+            margin-top: 40px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+        }
+
+        .resources-box h3 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .resource-link {
+            display: block;
+            color: #00ff88;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            background: rgba(16, 52, 96, 0.4);
+            border-left: 3px solid #00ff88;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .resource-link:hover {
+            background: rgba(16, 52, 96, 0.7);
+            border-left-color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .resource-link::before {
+            content: '→ ';
+            margin-right: 8px;
+            color: #00ffff;
+        }
+
+        footer {
+            background: #0a0e27;
+            color: #00ff88;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #00ff88;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #00ffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 12px;
+            }
+
+            .learning-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">[CYBERACADEMY]</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="enroll.html">Enroll</a></li>
+                <li><a href="learning.html">Learning</a></li>
+                <li><a href="index.html#resources">Resources</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <canvas id="canvas-hero"></canvas>
+        <div class="hero-content">
+            <h1>LEARNING MODULES</h1>
+            <p>>>> Master cybersecurity skills <<<</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>[AVAILABLE COURSES]</h2>
+                <p>Complete learning modules with hands-on exercises</p>
+            </div>
+            <div class="learning-grid">
+                <div class="learning-module">
+                    <div class="module-header">
+                        <h3>Module 1: Network Security</h3>
+                    </div>
+                    <div class="module-content">
+                        <p>Learn fundamental network concepts and security protocols.</p>
+                        <span class="duration">⏱️ 8 hours</span>
+                        <div class="lesson-list">
+                            <div class="lesson-item">OSI Model & Layers</div>
+                            <div class="lesson-item">TCP/IP Protocol Suite</div>
+                            <div class="lesson-item">Network Scanning Tools</div>
+                            <div class="lesson-item">Packet Analysis</div>
+                            <div class="lesson-item">Network Segmentation</div>
+                        </div>
+                        <button class="start-btn">Start Learning</button>
+                    </div>
+                </div>
+
+                <div class="learning-module">
+                    <div class="module-header">
+                        <h3>Module 2: Linux Hardening</h3>
+                    </div>
+                    <div class="module-content">
+                        <p>Master Linux security fundamentals and system hardening.</p>
+                        <span class="duration">⏱️ 10 hours</span>
+                        <div class="lesson-list">
+                            <div class="lesson-item">User & Permission Management</div>
+                            <div class="lesson-item">File System Security</div>
+                            <div class="lesson-item">Firewall Configuration</div>
+                            <div class="lesson-item">SSH Security</div>
+                            <div class="lesson-item">Log Analysis</div>
+                        </div>
+                        <button class="start-btn">Start Learning</button>
+                    </div>
+                </div>
+
+                <div class="learning-module">
+                    <div class="module-header">
+                        <h3>Module 3: Web Vulnerabilities</h3>
+                    </div>
+                    <div class="module-content">
+                        <p>Discover OWASP Top 10 vulnerabilities and exploitation techniques.</p>
+                        <span class="duration">⏱️ 12 hours</span>
+                        <div class="lesson-list">
+                            <div class="lesson-item">SQL Injection Attacks</div>
+                            <div class="lesson-item">Cross-Site Scripting (XSS)</div>
+                            <div class="lesson-item">CSRF & SSRF Attacks</div>
+                            <div class="lesson-item">Authentication Bypass</div>
+                            <div class="lesson-item">Burp Suite Mastery</div>
+                        </div>
+                        <button class="start-btn">Start Learning</button>
+                    </div>
+                </div>
+
+                <div class="learning-module">
+                    <div class="module-header">
+                        <h3>Module 4: Penetration Testing</h3>
+                    </div>
+                    <div class="module-content">
+                        <p>Complete guide to professional penetration testing methodology.</p>
+                        <span class="duration">⏱️ 14 hours</span>
+                        <div class="lesson-list">
+                            <div class="lesson-item">Reconnaissance Phase</div>
+                            <div class="lesson-item">Scanning & Enumeration</div>
+                            <div class="lesson-item">Vulnerability Assessment</div>
+                            <div class="lesson-item">Exploitation Techniques</div>
+                            <div class="lesson-item">Post-Exploitation</div>
+                        </div>
+                        <button class="start-btn">Start Learning</button>
+                    </div>
+                </div>
+
+                <div class="learning-module">
+                    <div class="module-header">
+                        <h3>Module 5: Malware Analysis</h3>
+                    </div>
+                    <div class="module-content">
+                        <p>Learn to analyze and reverse engineer malicious code safely.</p>
+                        <span class="duration">⏱️ 11 hours</span>
+                        <div class="lesson-list">
+                            <div class="lesson-item">Static Analysis Techniques</div>
+                            <div class="lesson-item">Dynamic Analysis Tools</div>
+                            <div class="lesson-item">Reverse Engineering</div>
+                            <div class="lesson-item">Behavioral Analysis</div>
+                            <div class="lesson-item">Sandbox Environments</div>
+                        </div>
+                        <button class="start-btn">Start Learning</button>
+                    </div>
+                </div>
+
+                <div class="learning-module">
+                    <div class="module-header">
+                        <h3>Module 6: Cryptography</h3>
+                    </div>
+                    <div class="module-content">
+                        <p>Master encryption algorithms and cryptographic protocols.</p>
+                        <span class="duration">⏱️ 9 hours</span>
+                        <div class="lesson-list">
+                            <div class="lesson-item">Symmetric Encryption</div>
+                            <div class="lesson-item">Asymmetric Encryption</div>
+                            <div class="lesson-item">Hash Functions</div>
+                            <div class="lesson-item">Digital Signatures</div>
+                            <div class="lesson-item">Weak Implementation Attacks</div>
+                        </div>
+                        <button class="start-btn">Start Learning</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="progress-tracker">
+        <div class="container">
+            <div class="section-title">
+                <h2>[YOUR PROGRESS]</h2>
+                <p>Track your learning journey</p>
+            </div>
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <h4>Courses Completed</h4>
+                    <div class="progress-value">3</div>
+                    <div class="progress-label">of 6 modules</div>
+                </div>
+                <div class="progress-card">
+                    <h4>Total Hours</h4>
+                    <div class="progress-value">34</div>
+                    <div class="progress-label">hours of learning</div>
+                </div>
+                <div class="progress-card">
+                    <h4>Skills Mastered</h4>
+                    <div class="progress-value">12</div>
+                    <div class="progress-label">cybersecurity skills</div>
+                </div>
+                <div class="progress-card">
+                    <h4>Practice Labs</h4>
+                    <div class="progress-value">28</div>
+                    <div class="progress-label">labs completed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="resources-box">
+                <h3>📚 Additional Learning Resources</h3>
+                <a href="#" class="resource-link">HackTheBox - Real-world hacking challenges</a>
+                <a href="#" class="resource-link">TryHackMe - Interactive security labs</a>
+                <a href="#" class="resource-link">OWASP Top 10 - Web security guidelines</a>
+                <a href="#" class="resource-link">Kali Linux Documentation - Penetration testing tools</a>
+                <a href="#" class="resource-link">CompTIA Security+ Study Guide - Certification prep</a>
+                <a href="#" class="resource-link">NIST Framework - Security standards</a>
+                <a href="#" class="resource-link">Metasploit Documentation - Exploitation framework</a>
+                <a href="#" class="resource-link">Wireshark User Guide - Network analysis</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CyberAcademy | Comprehensive Cybersecurity Education</p>
+        <p style="margin-top: 15px; color: #888;">Learn • Practice • Master • Succeed</p>
+    </footer>
+
+    <script>
+        function setupCanvasAnimation() {
+            const canvas = document.getElementById('canvas-hero');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight * 0.5;
+
+            let particles = [];
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 1.5 + 0.3;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(0, 255, 136, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+
+                    particles.forEach(other => {
+                        const dx = particle.x - other.x;
+                        const dy = particle.y - other.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 100) {
+                            ctx.strokeStyle = `rgba(0, 255, 136, ${0.2 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particle.x, particle.y);
+                            ctx.lineTo(other.x, other.y);
+                            ctx.stroke();
+                        }
+                    });
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight * 0.5;
+            });
+        }
+
+        // Button interactions
+        document.querySelectorAll('.start-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('✓ MODULE LOADED\n\nCourse content is now available.\nStart learning now!');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', setupCanvasAnimation);
+    </script>
+</body>
+</html>

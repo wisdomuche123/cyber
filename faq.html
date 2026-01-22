@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - CyberAcademy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0a0e27;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 20px 40px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 30px;
+        }
+
+        .page-title h1 {
+            font-size: 2.8rem;
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .faq-category {
+            margin-bottom: 50px;
+        }
+
+        .faq-category h2 {
+            color: #00ff88;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.3) 0%, rgba(15, 52, 96, 0.3) 100%);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 255, 136, 0.5);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .faq-question h3 {
+            color: #00ffff;
+            font-size: 1.1rem;
+            margin: 0;
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .faq-icon {
+            color: #00ff88;
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #ccc;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 20px;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .faq-answer p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .faq-answer ul {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .faq-answer li {
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+
+        .faq-answer a {
+            color: #00ff88;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer a:hover {
+            color: #00ffff;
+            text-decoration: underline;
+        }
+
+        .highlight {
+            color: #00ffff;
+            font-weight: 600;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h2 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .cta-box p {
+            color: #ccc;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            color: #888;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 100px 15px 30px;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .faq-question {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .faq-question h3 {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">[FAQ]</a>
+            <ul class="nav-links">
+                <li><a href="index.html#courses">Courses</a></li>
+                <li><a href="labs.html">Labs</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="faq.html" style="text-decoration: underline; color: #00ffff;">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>❓ Frequently Asked Questions</h1>
+            <p>Find answers to common questions about CyberAcademy</p>
+        </div>
+
+        <!-- GETTING STARTED -->
+        <div class="faq-category">
+            <h2>🚀 Getting Started</h2>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What is CyberAcademy?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>CyberAcademy is an official, free educational platform offering comprehensive cybersecurity and ethical hacking training. We provide hands-on labs, interactive courses, and official certifications to help you build real cybersecurity skills.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Is CyberAcademy really free?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Yes! All courses, labs, and educational content are <span class="highlight">100% free</span> forever. There are no hidden fees or premium tiers required to access our core educational content. Certificates are free upon course completion.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How do I get started?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Getting started is simple:</p>
+                        <ul>
+                            <li>Click "Sign Up FREE" on the homepage</li>
+                            <li>Enter your name, email, and create a password</li>
+                            <li>Start with our interactive labs or choose a course</li>
+                            <li>Learn at your own pace!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Do I need any prior experience?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>No! We offer courses for all levels - from complete beginners to advanced practitioners. We recommend starting with our "Fundamentals" section if you're new to cybersecurity. Our interactive labs guide you step-by-step through each concept.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSES & LABS -->
+        <div class="faq-category">
+            <h2>📚 Courses & Labs</h2>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What courses are available?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We offer courses including:</p>
+                        <ul>
+                            <li>Networking Fundamentals & TCP/IP</li>
+                            <li>Linux Security & System Hardening</li>
+                            <li>Web Application Security</li>
+                            <li>Penetration Testing Essentials</li>
+                            <li>Malware Analysis & Reverse Engineering</li>
+                            <li>Cryptography & Encryption</li>
+                            <li>And many more in development!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What are the interactive labs?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Our interactive labs are hands-on practice environments where you learn by doing real cybersecurity tasks. Each lab includes:</p>
+                        <ul>
+                            <li>Step-by-step lessons with explanations</li>
+                            <li>Real code examples and commands</li>
+                            <li>Interactive exercises with instant feedback</li>
+                            <li>Progress tracking</li>
+                            <li>Completion certificates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How long does each course take?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Course duration varies by level and depth. Beginner courses typically take 4-6 weeks, intermediate courses 6-8 weeks, and advanced courses 8-12 weeks. However, you can learn at your own pace - speed up or slow down as needed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Can I download the course material?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Yes! You can download course PDFs, code examples, and lab materials for offline study. Your certificates can also be downloaded and printed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCOUNTS & CERTIFICATES -->
+        <div class="faq-category">
+            <h2>👤 Accounts & Certificates</h2>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How do certificates work?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>When you complete a course, you automatically earn an official CyberAcademy certificate. These certificates:</p>
+                        <ul>
+                            <li>Are personalized with your name and completion date</li>
+                            <li>Display the course name and details</li>
+                            <li>Can be downloaded as PDF or printed</li>
+                            <li>Can be added to your resume and LinkedIn profile</li>
+                            <li>Are recognized by employers and educational institutions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Can I view my progress?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Absolutely! Your personal dashboard shows:</p>
+                        <ul>
+                            <li>All courses started and completed</li>
+                            <li>Progress bars for each course</li>
+                            <li>All earned certificates</li>
+                            <li>Total learning hours</li>
+                            <li>Achievement badges</li>
+                        </ul>
+                        <p>You can access your dashboard anytime after logging in.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Is my data secure?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Yes! We take data security seriously:</p>
+                        <ul>
+                            <li>Passwords are encrypted using standard security practices</li>
+                            <li>Personal data is never sold or shared</li>
+                            <li>Your account is protected from unauthorized access</li>
+                            <li>We comply with data protection regulations</li>
+                        </ul>
+                        <p>See our Privacy Policy for complete details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEGAL & ETHICS -->
+        <div class="faq-category">
+            <h2>⚖️ Legal & Ethics</h2>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Is it legal to learn ethical hacking?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Yes! Learning cybersecurity and ethical hacking is legal and encouraged. What's illegal is using these skills maliciously - hacking systems without permission, stealing data, or causing harm. CyberAcademy teaches <span class="highlight">ethical</span> hacking for authorized testing only.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Can I practice on real systems?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><span class="highlight">NO!</span> Never practice hacking techniques on systems you don't own or have explicit permission to test. This is illegal. Our labs provide safe practice environments. For real-world practice, use legal platforms like:</p>
+                        <ul>
+                            <li>HackTheBox - Vulnerable machines for legal practice</li>
+                            <li>TryHackMe - Guided cybersecurity training</li>
+                            <li>DVWA - Damn Vulnerable Web Application</li>
+                            <li>Authorized penetration testing engagements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What is ethical hacking?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>Ethical hacking is the legal, authorized practice of hacking to:</p>
+                        <ul>
+                            <li>Find security vulnerabilities before malicious hackers</li>
+                            <li>Perform authorized penetration testing</li>
+                            <li>Secure systems and networks</li>
+                            <li>Improve cybersecurity defenses</li>
+                        </ul>
+                        <p>It's done with explicit permission and follows a code of ethics and legal guidelines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="faq-category">
+            <h2>💬 Support & Feedback</h2>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Where can I get help?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We offer several support options:</p>
+                        <ul>
+                            <li>💬 Community Forum - Ask questions and learn from others</li>
+                            <li>📧 Email Support - support@cyberacademy.edu</li>
+                            <li>📚 Knowledge Base - Articles and guides</li>
+                            <li>🤝 Peer Learning - Connect with other students</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How can I provide feedback?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We love feedback! You can:</p>
+                        <ul>
+                            <li>Use the feedback form after each course</li>
+                            <li>Email us directly at feedback@cyberacademy.edu</li>
+                            <li>Join our community discussions</li>
+                            <li>Suggest new courses or features</li>
+                        </ul>
+                        <p>Your input helps us improve CyberAcademy for everyone!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h2>Still have questions?</h2>
+            <p>Can't find the answer you're looking for? Contact our support team or join our community forum to connect with other students and educators.</p>
+            <a href="index.html" class="btn">Back to Homepage</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CyberAcademy | Official Educational Platform</p>
+        <p style="margin-top: 15px; color: #888;">Questions? We're here to help! support@cyberacademy.edu</p>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            
+            // Close other items in the same category
+            const category = element.closest('.faq-category');
+            if (category) {
+                category.querySelectorAll('.faq-item.active').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Toggle current item
+            faqItem.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Cyber Labs - CyberAcademy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0a0e27;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .lab-container {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .course-btn {
+            padding: 12px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .course-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .course-btn.active {
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            font-weight: bold;
+        }
+
+        .main-content {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .lesson-content {
+            display: none;
+        }
+
+        .lesson-content.active {
+            display: block;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            color: #00ffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .lesson-subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .step {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 4px solid #00ff88;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #00ff88;
+            color: #0a0e27;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            color: #00ffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .step-description {
+            color: #aaa;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .code-block {
+            background: #0a0e27;
+            border: 1px solid #00ff88;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            color: #00ff88;
+            line-height: 1.5;
+        }
+
+        .code-label {
+            color: #00ffff;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .interactive-exercise {
+            background: rgba(0, 255, 255, 0.05);
+            border: 2px solid #00ffff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .exercise-title {
+            color: #00ffff;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exercise-input {
+            width: 100%;
+            padding: 12px;
+            background: #0a0e27;
+            border: 1px solid #00ffff;
+            color: #00ff88;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            border-color: #00ff88;
+        }
+
+        .exercise-button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.success {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .feedback.error {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid #ff6464;
+            color: #ff6464;
+        }
+
+        .progress-bar {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            height: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #00ff88, #00ffff);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0e27;
+            font-weight: bold;
+            font-size: 0.85rem;
+            min-width: 30px;
+        }
+
+        .completion-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .completion-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        footer {
+            background: #0a0e27;
+            color: #00ff88;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #00ff88;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 1024px) {
+            .lab-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+            }
+
+            .course-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .course-btn {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">[CYBERACADEMY LAB]</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="enroll.html">Enroll</a></li>
+                <li><a href="learning.html">Courses</a></li>
+                <li><a href="labs.html">Labs</a></li>
+                <li><a href="profile.html" class="nav-profile-link" id="profileLink" style="display: none;">👤 My Profile</a></li>
+                <li><a href="messenger.html">💬 Messenger</a></li>
+            </ul>
+            <div class="nav-auth-buttons" style="display: flex; gap: 10px; align-items: center;">
+                <button class="nav-btn" id="signupNavBtn" onclick="goToSignup()" style="display: none; padding: 8px 15px; background: #00ff88; color: #0a0e27; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-family: 'Courier New', monospace;">Sign Up</button>
+                <button class="nav-btn" id="loginNavBtn" onclick="goToLogin()" style="display: none; padding: 8px 15px; background: transparent; border: 1px solid #00ff88; color: #00ff88; border-radius: 5px; cursor: pointer; font-weight: 600; font-family: 'Courier New', monospace;">Login</button>
+                <button class="logout-btn" id="logoutLabBtn" onclick="logoutUser()" style="padding: 8px 15px; background: #ff6b6b; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; font-family: 'Courier New', monospace;">🚪 Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="lab-container">
+        <aside class="sidebar">
+            <h3>[LAB COURSES]</h3>
+            <div class="course-list">
+                <button class="course-btn active" onclick="switchCourse('dns')">📡 DNS Enum</button>
+                <button class="course-btn" onclick="switchCourse('sql')">💉 SQL Injection</button>
+                <button class="course-btn" onclick="switchCourse('linux')">🐧 Linux Cmds</button>
+                <button class="course-btn" onclick="switchCourse('hash')">🔑 Hash Types</button>
+                <button class="course-btn" onclick="switchCourse('nmap')">🌐 Nmap Scan</button>
+                <button class="course-btn" onclick="switchCourse('web')">🕷️ Web Recon</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- DNS Enumeration Lab -->
+            <div id="dns" class="lesson-content active">
+                <h1 class="lesson-title">📡 DNS Enumeration Lab</h1>
+                <p class="lesson-subtitle">Learn to discover subdomains and DNS records - Essential for reconnaissance</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="dns-progress">0%</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 1</span>
+                    <div class="step-title">Understanding DNS</div>
+                    <div class="step-description">
+                        DNS (Domain Name System) translates domain names to IP addresses. Essential records:
+                    </div>
+                    <ul style="color: #aaa; margin-left: 20px;">
+                        <li><strong>A Record:</strong> Maps domain to IPv4 address</li>
+                        <li><strong>MX Record:</strong> Mail exchange servers</li>
+                        <li><strong>NS Record:</strong> Name servers</li>
+                        <li><strong>CNAME:</strong> Aliases for domains</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 2</span>
+                    <div class="step-title">DNS Query Commands</div>
+                    <div class="code-block">
+                        <div class="code-label">$ Common DNS queries:</div>
+                        nslookup example.com<br>
+                        nslookup -type=MX example.com<br>
+                        dig example.com<br>
+                        dig example.com AXFR
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 3</span>
+                    <div class="step-title">Practice: Identify DNS Record</div>
+                    <div class="interactive-exercise">
+                        <div class="exercise-title">🎯 What record type finds mail servers?</div>
+                        <input type="text" class="exercise-input" id="dns-answer" placeholder="Enter: MX, A, NS, or CNAME">
+                        <button class="exercise-button" onclick="checkDNSAnswer()">Submit</button>
+                        <div id="dns-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="completion-btn" onclick="completeCourse('dns')">✓ Complete Lab</button>
+            </div>
+
+            <!-- SQL Injection Lab -->
+            <div id="sql" class="lesson-content">
+                <h1 class="lesson-title">💉 SQL Injection Lab</h1>
+                <p class="lesson-subtitle">Master SQL injection attacks - Most common web vulnerability</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="sql-progress">0%</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 1</span>
+                    <div class="step-title">What is SQL Injection?</div>
+                    <div class="step-description">
+                        SQL Injection occurs when user input is concatenated into SQL queries without sanitization. Attackers can:
+                    </div>
+                    <ul style="color: #aaa; margin-left: 20px;">
+                        <li>Bypass authentication</li>
+                        <li>Extract sensitive data</li>
+                        <li>Modify database records</li>
+                        <li>Delete entire tables</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 2</span>
+                    <div class="step-title">Vulnerable Code Example</div>
+                    <div class="code-block">
+                        <div class="code-label">❌ VULNERABLE:</div>
+                        username = "admin' --"<br>
+                        query = "SELECT * FROM users WHERE name='" + username + "'"<br><br>
+                        Result: SELECT * FROM users WHERE name='admin' --'
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 3</span>
+                    <div class="step-title">Practice: SQL Injection Attack</div>
+                    <div class="interactive-exercise">
+                        <div class="exercise-title">🎯 Complete the SQL injection payload</div>
+                        <p style="color: #aaa; margin-bottom: 10px;">Payload to bypass login (for username field):</p>
+                        <input type="text" class="exercise-input" id="sql-answer" placeholder="admin' ... (continue)">
+                        <button class="exercise-button" onclick="checkSQLAnswer()">Submit</button>
+                        <div id="sql-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 4</span>
+                    <div class="step-title">Secure Solution</div>
+                    <div class="code-block">
+                        <div class="code-label">✓ SECURE (Parameterized Query):</div>
+                        query = "SELECT * FROM users WHERE name=? AND pass=?"<br>
+                        execute(query, (username, password))
+                    </div>
+                </div>
+
+                <button class="completion-btn" onclick="completeCourse('sql')">✓ Complete Lab</button>
+            </div>
+
+            <!-- Linux Commands Lab -->
+            <div id="linux" class="lesson-content">
+                <h1 class="lesson-title">🐧 Linux Commands Lab</h1>
+                <p class="lesson-subtitle">Essential Linux commands for system administrators and penetration testers</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="linux-progress">0%</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 1</span>
+                    <div class="step-title">File Permissions (chmod)</div>
+                    <div class="code-block">
+                        <div class="code-label">$ chmod permission format:</div>
+                        chmod 755 file    # rwxr-xr-x<br>
+                        chmod 644 file    # rw-r--r--<br>
+                        chmod 600 file    # rw-------<br><br>
+                        First digit: Owner | Second: Group | Third: Others
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 2</span>
+                    <div class="step-title">Permission Number System</div>
+                    <div class="step-description">
+                        r (read) = 4 | w (write) = 2 | x (execute) = 1
+                    </div>
+                    <div class="code-block">
+                        755 = 7(4+2+1) + 5(4+1) + 5(4+1)<br>
+                        = rwx + r-x + r-x
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 3</span>
+                    <div class="step-title">Practice: File Permissions</div>
+                    <div class="interactive-exercise">
+                        <div class="exercise-title">🎯 What does chmod 644 mean?</div>
+                        <input type="text" class="exercise-input" id="linux-answer" placeholder="Format: rw-r--r--">
+                        <button class="exercise-button" onclick="checkLinuxAnswer()">Submit</button>
+                        <div id="linux-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="completion-btn" onclick="completeCourse('linux')">✓ Complete Lab</button>
+            </div>
+
+            <!-- Password Hashing Lab -->
+            <div id="hash" class="lesson-content">
+                <h1 class="lesson-title">🔑 Password Hashing Lab</h1>
+                <p class="lesson-subtitle">Understanding hashing and password security</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="hash-progress">0%</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 1</span>
+                    <div class="step-title">Hash Types & Characteristics</div>
+                    <div class="code-block">
+                        <div class="code-label">Common hashing algorithms:</div>
+                        MD5:    32 hex characters (WEAK - don't use!)<br>
+                        SHA1:   40 hex characters (WEAK)<br>
+                        SHA256: 64 hex characters (STRONG)<br>
+                        Bcrypt: $2a$12$... (VERY STRONG - salted)
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 2</span>
+                    <div class="step-title">Salting & Hashing</div>
+                    <div class="step-description">
+                        <strong style="color: #00ff88;">Salt:</strong> Random data added to password before hashing
+                    </div>
+                    <div class="code-block">
+                        Without salt (bad):<br>
+                        pass123 → hash_ABC (same every time!)<br><br>
+                        With salt (good):<br>
+                        pass123 + salt_xyz → hash_ABC<br>
+                        pass123 + salt_abc → hash_XYZ (different!)
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 3</span>
+                    <div class="step-title">Practice: Identify Hash Type</div>
+                    <div class="interactive-exercise">
+                        <div class="exercise-title">🎯 What hash is this? (32 hex chars)</div>
+                        <p style="color: #00ff88; background: #0a0e27; padding: 10px; margin-bottom: 10px; border-radius: 3px;">5d41402abc4b2a76b9719d911017c592</p>
+                        <input type="text" class="exercise-input" id="hash-answer" placeholder="MD5, SHA1, SHA256...">
+                        <button class="exercise-button" onclick="checkHashAnswer()">Submit</button>
+                        <div id="hash-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="completion-btn" onclick="completeCourse('hash')">✓ Complete Lab</button>
+            </div>
+
+            <!-- Nmap Lab -->
+            <div id="nmap" class="lesson-content">
+                <h1 class="lesson-title">🌐 Nmap Network Scanning Lab</h1>
+                <p class="lesson-subtitle">Discover hosts, ports, and services on networks</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="nmap-progress">0%</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 1</span>
+                    <div class="step-title">Nmap Basics</div>
+                    <div class="code-block">
+                        <div class="code-label">$ Basic nmap commands:</div>
+                        nmap 192.168.1.1          # Scan single host<br>
+                        nmap 192.168.1.0/24       # Scan entire subnet<br>
+                        nmap -p 80,443 target     # Scan specific ports<br>
+                        nmap -sV target           # Service version detection
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 2</span>
+                    <div class="step-title">Port States</div>
+                    <div class="code-block">
+                        <div class="code-label">Nmap port states:</div>
+                        OPEN:     Service listening and accepting<br>
+                        CLOSED:   Port reachable but no service<br>
+                        FILTERED: Firewall blocking the port
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 3</span>
+                    <div class="step-title">Practice: HTTP Port Number</div>
+                    <div class="interactive-exercise">
+                        <div class="exercise-title">🎯 What port does HTTP use?</div>
+                        <input type="text" class="exercise-input" id="nmap-answer" placeholder="Enter port number">
+                        <button class="exercise-button" onclick="checkNmapAnswer()">Submit</button>
+                        <div id="nmap-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="completion-btn" onclick="completeCourse('nmap')">✓ Complete Lab</button>
+            </div>
+
+            <!-- Web Reconnaissance Lab -->
+            <div id="web" class="lesson-content">
+                <h1 class="lesson-title">🕷️ Web Reconnaissance Lab</h1>
+                <p class="lesson-subtitle">Gather information about web applications before testing</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" id="web-progress">0%</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 1</span>
+                    <div class="step-title">Information Gathering</div>
+                    <div class="code-block">
+                        <div class="code-label">$ Web reconnaissance tools:</div>
+                        whois example.com         # Domain info<br>
+                        nslookup example.com      # DNS lookup<br>
+                        curl -I example.com       # HTTP headers<br>
+                        curl example.com/robots.txt  # Enumerate directories
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 2</span>
+                    <div class="step-title">Key Files to Check</div>
+                    <div class="code-block">
+                        <div class="code-label">Common discovery files:</div>
+                        /robots.txt      → Directory restrictions<br>
+                        /sitemap.xml     → Site structure<br>
+                        /.git            → Source code exposure<br>
+                        /.env            → Configuration leaks
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">Step 3</span>
+                    <div class="step-title">Practice: Web Enumeration</div>
+                    <div class="interactive-exercise">
+                        <div class="exercise-title">🎯 Which file reveals site structure?</div>
+                        <input type="text" class="exercise-input" id="web-answer" placeholder="robots.txt or sitemap.xml">
+                        <button class="exercise-button" onclick="checkWebAnswer()">Submit</button>
+                        <div id="web-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="completion-btn" onclick="completeCourse('web')">✓ Complete Lab</button>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CyberAcademy | Interactive Cybersecurity Labs</p>
+        <p style="margin-top: 15px; color: #888;">Practice Real. Learn Hands-On. Master Security.</p>
+    </footer>
+
+    <script>
+        let completedCourses = {};
+        let currentUser = null;
+
+        // ===== NAVIGATION FUNCTIONS =====
+        function checkUserSession() {
+            const currentUser = localStorage.getItem('currentUser');
+            const signupBtn = document.getElementById('signupNavBtn');
+            const loginBtn = document.getElementById('loginNavBtn');
+            const logoutBtn = document.getElementById('logoutLabBtn');
+            const profileLink = document.getElementById('profileLink');
+            
+            if (currentUser) {
+                if (signupBtn) signupBtn.style.display = 'none';
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (logoutBtn) logoutBtn.style.display = 'inline-block';
+                if (profileLink) profileLink.style.display = 'inline-block';
+            } else {
+                if (signupBtn) signupBtn.style.display = 'inline-block';
+                if (loginBtn) loginBtn.style.display = 'inline-block';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+                if (profileLink) profileLink.style.display = 'none';
+            }
+        }
+
+        function goToSignup() {
+            window.location.href = 'index.html';
+        }
+
+        function goToLogin() {
+            window.location.href = 'index.html';
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                alert('You have been logged out.');
+                checkUserSession();
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Load user data and completed courses
+        function initializeUser() {
+            currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!currentUser) {
+                alert('Please login to access the labs');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Load user's completed courses from their account
+            const allUsers = JSON.parse(localStorage.getItem('allUsers')) || [];
+            const userData = allUsers.find(u => u.email === currentUser.email);
+            
+            if (userData && userData.completedCourses) {
+                userData.completedCourses.forEach(courseId => {
+                    completedCourses[courseId] = true;
+                });
+            }
+        }
+
+        function switchCourse(courseId) {
+            document.querySelectorAll('.lesson-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.course-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(courseId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function checkDNSAnswer() {
+            const answer = document.getElementById('dns-answer').value.trim().toUpperCase();
+            const feedback = document.getElementById('dns-feedback');
+            if (answer === 'MX') {
+                feedback.textContent = '✓ CORRECT! MX records identify mail servers.';
+                feedback.classList.add('success', 'show');
+                updateProgress('dns', 100);
+            } else {
+                feedback.textContent = '✗ Incorrect. The answer is MX for mail exchange servers.';
+                feedback.classList.add('error', 'show');
+            }
+        }
+
+        function checkSQLAnswer() {
+            const answer = document.getElementById('sql-answer').value.trim().toLowerCase();
+            const feedback = document.getElementById('sql-feedback');
+            if (answer.includes("'") && answer.includes("--")) {
+                feedback.textContent = '✓ CORRECT! You successfully crafted a SQL injection bypass!';
+                feedback.classList.add('success', 'show');
+                updateProgress('sql', 100);
+            } else {
+                feedback.textContent = '✗ Hint: Use comment syntax (--) to bypass the password check.';
+                feedback.classList.add('error', 'show');
+            }
+        }
+
+        function checkLinuxAnswer() {
+            const answer = document.getElementById('linux-answer').value.trim().toLowerCase();
+            const feedback = document.getElementById('linux-feedback');
+            if (answer === 'rw-r--r--') {
+                feedback.textContent = '✓ CORRECT! 644 = rw-r--r-- (Owner: read/write, Others: read-only)';
+                feedback.classList.add('success', 'show');
+                updateProgress('linux', 100);
+            } else {
+                feedback.textContent = '✗ Incorrect. 644 in octal = rw-r--r--.';
+                feedback.classList.add('error', 'show');
+            }
+        }
+
+        function checkHashAnswer() {
+            const answer = document.getElementById('hash-answer').value.trim().toUpperCase();
+            const feedback = document.getElementById('hash-feedback');
+            if (answer === 'MD5') {
+                feedback.textContent = '✓ CORRECT! 32 hex characters = MD5 (WARNING: MD5 is cryptographically broken!)';
+                feedback.classList.add('success', 'show');
+                updateProgress('hash', 100);
+            } else {
+                feedback.textContent = '✗ Incorrect. 32 hex chars indicate MD5 hash.';
+                feedback.classList.add('error', 'show');
+            }
+        }
+
+        function checkNmapAnswer() {
+            const answer = document.getElementById('nmap-answer').value.trim();
+            const feedback = document.getElementById('nmap-feedback');
+            if (answer === '80') {
+                feedback.textContent = '✓ CORRECT! HTTP uses port 80 (HTTPS = 443)';
+                feedback.classList.add('success', 'show');
+                updateProgress('nmap', 100);
+            } else {
+                feedback.textContent = '✗ Incorrect. HTTP uses port 80.';
+                feedback.classList.add('error', 'show');
+            }
+        }
+
+        function checkWebAnswer() {
+            const answer = document.getElementById('web-answer').value.trim().toLowerCase();
+            const feedback = document.getElementById('web-feedback');
+            if (answer.includes('sitemap')) {
+                feedback.textContent = '✓ CORRECT! sitemap.xml reveals the full site structure!';
+                feedback.classList.add('success', 'show');
+                updateProgress('web', 100);
+            } else {
+                feedback.textContent = '✗ Hint: Look for XML files that map site structure.';
+                feedback.classList.add('error', 'show');
+            }
+        }
+
+        function updateProgress(courseId, percentage) {
+            const progressBar = document.getElementById(courseId + '-progress');
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+                progressBar.textContent = percentage + '%';
+            }
+        }
+
+        function completeCourse(courseId) {
+            if (!completedCourses[courseId]) {
+                completedCourses[courseId] = true;
+                
+                // Update user's completed courses in localStorage
+                const allUsers = JSON.parse(localStorage.getItem('allUsers')) || [];
+                const userIndex = allUsers.findIndex(u => u.email === currentUser.email);
+                
+                if (userIndex !== -1) {
+                    if (!allUsers[userIndex].completedCourses) {
+                        allUsers[userIndex].completedCourses = [];
+                    }
+                    if (!allUsers[userIndex].completedCourses.includes(courseId)) {
+                        allUsers[userIndex].completedCourses.push(courseId);
+                    }
+                    
+                    // Update points
+                    allUsers[userIndex].points = (allUsers[userIndex].completedCourses.length || 0) * 100;
+                    
+                    localStorage.setItem('allUsers', JSON.stringify(allUsers));
+                    
+                    // Update current session user
+                    currentUser = allUsers[userIndex];
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+            }
+            
+            alert('🎉 Lab Completed! You have mastered the ' + courseId.toUpperCase() + ' concepts! Check your dashboard for your certificate.');
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', initializeUser);
+    </script>
+</body>
+</html>

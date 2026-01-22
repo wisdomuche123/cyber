@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberAcademy Leaderboard - Top Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --dark-bg: #0f0f1e;
+            --light-bg: #f8f9ff;
+            --dark-text: #1a1a2e;
+            --light-text: #e0e0e0;
+        }
+
+        body.light-mode {
+            --dark-bg: #f8f9ff;
+            --light-text: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+            padding: 1rem 2rem;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px 40px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .page-title p {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .leaderboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .leaderboard-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .leaderboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .leaderboard-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .category-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .rank-item {
+            display: grid;
+            grid-template-columns: 50px 1fr 80px;
+            gap: 15px;
+            align-items: center;
+            padding: 15px;
+            background: rgba(124, 58, 237, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .rank-item:hover {
+            background: rgba(124, 58, 237, 0.15);
+            transform: translateX(5px);
+        }
+
+        .rank-number {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .rank-number.first {
+            color: #fbbf24;
+            font-size: 1.5rem;
+        }
+
+        .rank-number.second {
+            color: #d1d5db;
+        }
+
+        .rank-number.third {
+            color: #d97706;
+        }
+
+        .rank-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .student-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--light-text);
+        }
+
+        .student-stats {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-top: 3px;
+        }
+
+        .rank-score {
+            text-align: right;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .medal {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--accent);
+            border-top: 1px solid rgba(124, 58, 237, 0.2);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .leaderboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rank-item {
+                grid-template-columns: 45px 1fr 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">[CYBERCADEMY]</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="labs.html">Labs</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>⭐ CYBERCADEMY LEADERBOARD ⭐</h1>
+            <p>>>> Top Performing Students <<<</p>
+        </div>
+
+        <div class="leaderboard-grid" id="leaderboardContainer">
+            <!-- Leaderboards will be generated here -->
+        </div>
+
+        <div class="footer">
+            <p>💡 Complete labs, earn points, and climb the leaderboard!</p>
+            <p>Updated daily at midnight UTC</p>
+        </div>
+    </div>
+
+    <script>
+        function loadThemePreference() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+        }
+
+        function generateLeaderboard() {
+            const categories = [
+                {
+                    name: 'Overall Points',
+                    key: 'totalPoints',
+                    icon: '🏆'
+                },
+                {
+                    name: 'Labs Completed',
+                    key: 'labsCompleted',
+                    icon: '🧪'
+                },
+                {
+                    name: 'Fastest Learner',
+                    key: 'avgLabTime',
+                    icon: '⚡'
+                }
+            ];
+
+            const container = document.getElementById('leaderboardContainer');
+            container.innerHTML = '';
+
+            categories.forEach(category => {
+                const leaderboard = createLeaderboardCard(category);
+                container.appendChild(leaderboard);
+            });
+        }
+
+        function createLeaderboardCard(category) {
+            const card = document.createElement('div');
+            card.className = 'leaderboard-card';
+
+            const header = document.createElement('div');
+            header.className = 'leaderboard-header';
+            header.innerHTML = `
+                <h2>${category.icon} ${category.name}</h2>
+                <span class="category-badge">#${category.key}</span>
+            `;
+            card.appendChild(header);
+
+            const students = getTopStudents(category.key);
+
+            if (students.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-message';
+                empty.innerHTML = '📊 No students yet. Be the first!';
+                card.appendChild(empty);
+            } else {
+                const rankList = document.createElement('div');
+                rankList.className = 'rank-list';
+
+                students.forEach((student, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'rank-item';
+
+                    let medal = '';
+                    let rankClass = '';
+                    if (index === 0) {
+                        medal = '🥇';
+                        rankClass = 'first';
+                    } else if (index === 1) {
+                        medal = '🥈';
+                        rankClass = 'second';
+                    } else if (index === 2) {
+                        medal = '🥉';
+                        rankClass = 'third';
+                    }
+
+                    item.innerHTML = `
+                        <div class="rank-number ${rankClass}">${medal || index + 1}</div>
+                        <div class="rank-info">
+                            <div class="student-name">${student.name}</div>
+                            <div class="student-stats">${student.school || 'Independent'}</div>
+                        </div>
+                        <div class="rank-score">${formatScore(student, category.key)}</div>
+                    `;
+
+                    rankList.appendChild(item);
+                });
+
+                card.appendChild(rankList);
+            }
+
+            return card;
+        }
+
+        function getTopStudents(category) {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            let sortedUsers = [...users];
+            
+            if (category === 'totalPoints') {
+                sortedUsers.sort((a, b) => (b.totalPoints || 0) - (a.totalPoints || 0));
+            } else if (category === 'labsCompleted') {
+                sortedUsers.sort((a, b) => {
+                    const aCount = a.completedLabs ? Object.keys(a.completedLabs).length : 0;
+                    const bCount = b.completedLabs ? Object.keys(b.completedLabs).length : 0;
+                    return bCount - aCount;
+                });
+            } else if (category === 'avgLabTime') {
+                sortedUsers.sort((a, b) => {
+                    const aTime = a.avgLabTime || Infinity;
+                    const bTime = b.avgLabTime || Infinity;
+                    return aTime - bTime;
+                });
+            }
+
+            return sortedUsers.slice(0, 5);
+        }
+
+        function formatScore(student, category) {
+            if (category === 'totalPoints') {
+                return `${student.totalPoints || 0} pts`;
+            } else if (category === 'labsCompleted') {
+                const count = student.completedLabs ? Object.keys(student.completedLabs).length : 0;
+                return `${count}/6 labs`;
+            } else if (category === 'avgLabTime') {
+                const time = student.avgLabTime || 0;
+                return `${Math.round(time)} min`;
+            }
+            return '0';
+        }
+
+        window.addEventListener('load', function() {
+            loadThemePreference();
+            generateLeaderboard();
+        });
+    </script>
+</body>
+</html>
